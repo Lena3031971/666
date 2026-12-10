@@ -857,10 +857,13 @@ document.addEventListener('mouseup', () => { isDragging = false; });
         const fNums = formulaText.match(/\d+(\.\d+)?/g) || [];
         const numbers = [...new Set([...qNums, ...fNums])];
 
-        const letters = ['S', 't', 'v', 'a', 'm', 'F', 'A', 'N', 'p', 'E', 'v₀', 'u'];
-        const units = ['м', 'с', 'кг', 'Н', 'Дж', 'Вт', 'м/с', 'м/с²'];
+        const letters = ['S', 't', 'v', 'a', 'm', 'F', 'A', 'N', 'p', 'E', 'v₀', 'u',
+            's', 'g', 'h', 'Fтяж', 'Fтр', 'μ', 'Eк', 'Eп', 'Q', 'c', 'Δt', 'P',
+            'm₁', 'm₂', 'v₁', 'v₂', 'π', 'D', 'n', '|a|'];
+        const units = ['м', 'с', 'кг', 'Н', 'Дж', 'Вт', 'м/с', 'м/с²',
+            'т', 'кДж', 'МДж', 'кг·м/с', '°C', 'Дж/(кг·°C)', 'об/мин'];
         // Добавили ², * для формул
-        const operators = ['=', '/', '·', '+', '−', '(', ')', ';', '²', '*'];
+        const operators = ['=', '/', '·', '+', '−', '(', ')', ';', '²', '*', '|'];
 
         const createTile = (text, type) => {
             const tile = document.createElement('div');
@@ -986,6 +989,7 @@ document.addEventListener('mouseup', () => { isDragging = false; });
             grade = 5; gradeText = 'Отлично'; message = '🏆 Превосходно! Вы настоящий мастер своего дела! Так держать!'; gradeClass = 'grade-5';
         } else if (correctCount >= 8) {
             grade = 4; gradeText = 'Хорошо'; message = '👍 Хорошая работа! Ещё немного практики, и будет отлично!'; gradeClass = 'grade-4';
+            // я считаю, что стипендия слишком маленькая
         } else if (correctCount >= 6) {
             grade = 3; gradeText = 'Удовлетворительно'; message = '📚 Неплохо, но стоит повторить материал и попрактиковаться.'; gradeClass = 'grade-3';
         } else {
@@ -1000,7 +1004,7 @@ document.addEventListener('mouseup', () => { isDragging = false; });
             else { gradeText = 'Неудовлетворительно'; gradeClass = 'grade-2'; }
         }
 
-        // Разбор задач
+        // Разбор задач 
         let reviewHtml = `<div style="text-align:left; margin-top:20px; background:#fff; padding:20px; border-radius:16px; border:1px solid #8ec5ff;">
             <h3 style="color:#1e5b96; margin-bottom:15px;">Разбор задач:</h3>`;
         
@@ -1076,6 +1080,8 @@ document.addEventListener('mouseup', () => { isDragging = false; });
 
     renderTopicButtons();
 })();
+// Ну вроде всё на месте
 </script>
 </body>
 </html>
+
